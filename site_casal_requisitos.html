@@ -1,0 +1,246 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); color: var(--color-text-primary); }
+  .doc { max-width: 720px; padding: 32px 24px; }
+  h1 { font-size: 22px; font-weight: 500; margin-bottom: 6px; color: var(--color-text-primary); }
+  .subtitle { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 32px; }
+  .section { margin-bottom: 28px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .badge { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 99px; }
+  .badge-core { background: #EEEDFE; color: #3C3489; }
+  .badge-nice { background: #E1F5EE; color: #085041; }
+  .badge-future { background: #FAEEDA; color: #633806; }
+  @media (prefers-color-scheme: dark) {
+    .badge-core { background: #26215C; color: #CECBF6; }
+    .badge-nice { background: #04342C; color: #9FE1CB; }
+    .badge-future { background: #412402; color: #FAC775; }
+  }
+  h2 { font-size: 17px; font-weight: 500; color: var(--color-text-primary); }
+  .req-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .req-item { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 12px 16px; }
+  .req-title { font-size: 14px; font-weight: 500; margin-bottom: 3px; color: var(--color-text-primary); }
+  .req-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.55; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 28px 0; }
+  .module-tag { display: inline-block; font-size: 11px; color: var(--color-text-tertiary); background: var(--color-background-secondary); border-radius: 4px; padding: 1px 6px; margin-bottom: 4px; }
+  .stack-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .stack-chip { font-size: 12px; color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 6px; padding: 3px 9px; }
+  .intro-card { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 16px 18px; margin-bottom: 28px; font-size: 14px; color: var(--color-text-secondary); line-height: 1.65; }
+  .intro-card strong { color: var(--color-text-primary); font-weight: 500; }
+</style>
+
+<div class="doc">
+  <h1>🎬 Nosso espaço — documento de requisitos</h1>
+  <p class="subtitle">Site pessoal do casal · v1.0 · rascunho inicial</p>
+
+  <div class="intro-card">
+    Um site íntimo e privado para os dois. O objetivo é ter um lugar só de vocês — para guardar memórias, acompanhar o que assistiram juntos e descobrir o que ainda vem pela frente. <strong>Não precisa ser público, não precisa impressionar ninguém além de vocês dois.</strong>
+  </div>
+
+  <!-- MÓDULO 1 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-core">Essencial</span>
+      <h2>📸 Módulo de fotos</h2>
+    </div>
+    <ul class="req-list">
+      <li class="req-item">
+        <div class="module-tag">upload</div>
+        <div class="req-title">Upload de fotos com metadados</div>
+        <div class="req-desc">Qualquer um dos dois pode fazer upload de fotos. Cada foto pode ter um título, data e uma legenda opcional (ex: "nossa primeira viagem juntos").</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">visualização</div>
+        <div class="req-title">Carrossel interativo</div>
+        <div class="req-desc">Fotos exibidas em carrossel com navegação por seta, swipe em mobile e tela cheia ao clicar. Transições suaves entre imagens.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">organização</div>
+        <div class="req-title">Álbuns e categorias</div>
+        <div class="req-desc">Possibilidade de agrupar fotos em álbuns temáticos (ex: "Viagens", "Datas especiais", "Dia a dia"). Carrossel filtra por álbum.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">memória</div>
+        <div class="req-title">Linha do tempo</div>
+        <div class="req-desc">Visualização alternativa das fotos ordenadas por data, mostrando a história do casal em forma cronológica.</div>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- MÓDULO 2 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-core">Essencial</span>
+      <h2>🎌 Lista de animes</h2>
+    </div>
+    <ul class="req-list">
+      <li class="req-item">
+        <div class="module-tag">catálogo</div>
+        <div class="req-title">Adicionar e gerenciar animes</div>
+        <div class="req-desc">Busca por nome (integrada a uma API como Jikan/MyAnimeList) para adicionar animes com capa, sinopse e número de episódios preenchidos automaticamente.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">status</div>
+        <div class="req-title">Status de progresso</div>
+        <div class="req-desc">Cada anime tem um status: "Assistindo", "Concluído", "Abandonado" ou "Quero assistir". Indicador de episódio atual para animes em andamento.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">avaliação</div>
+        <div class="req-title">Notas individuais do casal</div>
+        <div class="req-desc">Cada um dá sua nota de 1 a 10. O site exibe as duas notas lado a lado e calcula uma nota conjunta. Campo para comentários curtos de cada um.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">organização</div>
+        <div class="req-title">Filtros e ordenação</div>
+        <div class="req-desc">Filtrar por status, gênero, nota ou data em que assistiram. Busca rápida por nome dentro da lista.</div>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- MÓDULO 3 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-core">Essencial</span>
+      <h2>🎥 Lista de filmes</h2>
+    </div>
+    <ul class="req-list">
+      <li class="req-item">
+        <div class="module-tag">catálogo</div>
+        <div class="req-title">Adicionar e gerenciar filmes</div>
+        <div class="req-desc">Busca integrada a TMDB ou OMDB para preencher dados do filme automaticamente (capa, sinopse, diretor, gênero, ano).</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">contexto</div>
+        <div class="req-title">Onde e quando assistiram</div>
+        <div class="req-desc">Registrar a data em que assistiram, o local (cinema, casa, viagem) e a plataforma (Netflix, Prime, etc.). Esses detalhes tornam a lista mais pessoal.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">avaliação</div>
+        <div class="req-title">Notas individuais e comentários</div>
+        <div class="req-desc">Mesma estrutura de notas dos animes — cada um avalia separadamente, com espaço para uma crítica ou memória curta.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">wishlist</div>
+        <div class="req-title">Lista de "quero assistir"</div>
+        <div class="req-desc">Qualquer um pode adicionar filmes à fila de próximos. Sistema de votação simples: cada um marca os que mais quer ver, priorizando os favoritos de ambos.</div>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- MÓDULO 4 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-core">Essencial</span>
+      <h2>🤖 Sugestões inteligentes</h2>
+    </div>
+    <ul class="req-list">
+      <li class="req-item">
+        <div class="module-tag">algoritmo</div>
+        <div class="req-title">Recomendações baseadas no histórico</div>
+        <div class="req-desc">Analisa gêneros, notas altas e padrões de gosto de ambos para sugerir novos filmes e animes. Prioriza sugestões que agradam os dois ao mesmo tempo.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">ux</div>
+        <div class="req-title">Modo "o que assistir hoje?"</div>
+        <div class="req-desc">Botão que sorteia uma sugestão da lista "quero assistir" ou recomenda algo novo, levando em conta humor (ação, comédia, drama) escolhido na hora.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">descoberta</div>
+        <div class="req-title">Exploração por similaridade</div>
+        <div class="req-desc">Dado um filme ou anime que adoraram, o sistema mostra obras similares que ainda não assistiram, com justificativa ("você gostou de X, então…").</div>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- MÓDULO 5 - EXTRAS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-nice">Legal ter</span>
+      <h2>✨ Extras que podem ser legais</h2>
+    </div>
+    <ul class="req-list">
+      <li class="req-item">
+        <div class="module-tag">memória</div>
+        <div class="req-title">Contador de tempo juntos</div>
+        <div class="req-desc">Na página inicial, um contador ao vivo mostrando há quanto tempo o casal está junto — dias, horas, minutos. Inserido na data de aniversário do relacionamento.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">gamificação</div>
+        <div class="req-title">Achievements / conquistas</div>
+        <div class="req-desc">Conquistas desbloqueáveis por marcos: "Assistiram 10 filmes juntos", "Completaram uma série inteira", "Adicionaram 50 fotos". Mensagens personalizadas para cada uma.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">escrita</div>
+        <div class="req-title">Mural de mensagens privado</div>
+        <div class="req-desc">Um espaço para deixar recados, pensamentos ou pequenas cartas um para o outro. Como um caderno digital compartilhado entre os dois.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">datas</div>
+        <div class="req-title">Calendário de datas especiais</div>
+        <div class="req-desc">Registro de datas importantes (aniversário do namoro, aniversários, primeira viagem, etc.) com notificação ou destaque na interface quando a data se aproxima.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">estatísticas</div>
+        <div class="req-title">Painel de estatísticas</div>
+        <div class="req-desc">Visualizações divertidas: gêneros mais assistidos, total de horas de anime, gráfico de notas ao longo do tempo, quantos filmes por mês. Uma forma de ver os gostos de vocês em dados.</div>
+      </li>
+      <li class="req-item">
+        <div class="module-tag">colaboração</div>
+        <div class="req-title">Lista de "queridinhos" de cada um</div>
+        <div class="req-desc">Cada um tem sua prateleira pessoal dos favoritos de todos os tempos — não necessariamente os favoritos do casal, mas os de cada pessoa.</div>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- MÓDULO 6 - FUTURO -->
+  <div class="section">
+    <div class="section-header">
+      <span class="badge badge-future">Para o futuro</span>
+      <h2>🚀 Expansões possíveis</h2>
+    </div>
+    <ul class="req-list">
+      <li class="req-item">
+        <div class="req-title">Listas de músicas / playlists</div>
+        <div class="req-desc">Trilha sonora do relacionamento — músicas que marcaram momentos. Integração com Spotify para mostrar as capas e permitir ouvir direto do site.</div>
+      </li>
+      <li class="req-item">
+        <div class="req-title">Bucket list do casal</div>
+        <div class="req-desc">Uma lista de coisas que querem fazer juntos — viagens, experiências, comidas — com checkboxes e fotos quando completarem.</div>
+      </li>
+      <li class="req-item">
+        <div class="req-title">Modo "cápsula do tempo"</div>
+        <div class="req-desc">Escrever uma mensagem hoje para abrir em uma data específica no futuro — aniversário de 1 ano, de 5 anos, etc.</div>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- STACK -->
+  <div class="section">
+    <div class="section-header">
+      <h2>🛠️ Sugestões de tecnologia</h2>
+    </div>
+    <div class="req-item">
+      <div class="req-title">Opção simples (sem servidor)</div>
+      <div class="req-desc">Frontend em React/Next.js + banco de dados no Supabase (gratuito). Hospedagem na Vercel. Zero custo para começo, fácil de implementar.</div>
+      <div class="stack-row">
+        <span class="stack-chip">Next.js</span>
+        <span class="stack-chip">Supabase</span>
+        <span class="stack-chip">Vercel</span>
+        <span class="stack-chip">TMDB API</span>
+        <span class="stack-chip">Jikan API</span>
+      </div>
+    </div>
+  </div>
+</div>
